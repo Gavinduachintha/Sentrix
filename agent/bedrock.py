@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-REGION = os.getenv("AWS_REGION", "us-east-1")
+REGION = os.getenv("AWS_REGION")
 MODEL_ID = os.getenv("BEDROCK_MODEL_ID")
 
 client = boto3.client(
