@@ -23,7 +23,8 @@ def send_telegram_message(message):
         payload = {
             "chat_id": 1473932237,
             "text": message,
-            "disable_notification": False
+            "parse_mode": "HTML",
+            "disable_notification": True
         }
         response = requests.post(f"{URL}/sendMessage", json=payload)
         if response.status_code == 200:
