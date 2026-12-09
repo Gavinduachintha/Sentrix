@@ -10,6 +10,7 @@ def main():
     ram_usage = get_ram_usage()
     disk_usage = get_disk_usage()
 
+
     message = f"CPU Usage: {cpu_usage}%\nRAM Usage: {ram_usage}%\nDisk Usage: {disk_usage}%"
 
     # Generate a response from the AI
@@ -20,7 +21,9 @@ def main():
     send_telegram_message(ai_response)
     if updates:
         print("Telegram Updates:")
-        print(updates)
+        for update in updates:
+            response = generate_response(update)
+            send_telegram_message(response)
     else:
         print("No updates received.")
 
