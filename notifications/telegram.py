@@ -2,16 +2,13 @@ import requests
 import os
 from dotenv import load_dotenv
 from pathlib import Path
+from agent.bedrock import generate_response
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
 load_dotenv(BASE_DIR / ".env", override=True)
-
-
 load_dotenv()
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
-
 if not TOKEN:
     raise RuntimeError("TELEGRAM_BOT_TOKEN not found in environment variables.")
 
@@ -46,3 +43,8 @@ def get_telegram_updates():
     except Exception as e:
         print(f"Exception occurred while fetching updates: {e}")
         return None
+
+def handle_requests(user_message):
+    send_telegram_message("Sentrix is thinking...")
+    response = generate_response(user_message)
+    send_telegram_message(response)
