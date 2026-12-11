@@ -9,16 +9,21 @@ load_dotenv(BASE_DIR / ".env", override=True)
 load_dotenv()
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("CHAT_ID")
 if not TOKEN:
     raise RuntimeError("TELEGRAM_BOT_TOKEN not found in environment variables.")
+if not CHAT_ID:
+    raise RuntimeError("CHAT_ID not found in environment variables.")
 
 
 URL = f"https://api.telegram.org/bot{TOKEN}"
 
-def send_telegram_message(message):
+
+
+def send_telegram_message(chat_id, message):
     try:
         payload = {
-            "chat_id": 1473932237,
+            "chat_id": chat_id,
             "text": message,
             "parse_mode": "HTML",
             "disable_notification": True
@@ -45,6 +50,6 @@ def get_telegram_updates():
         return None
 
 def handle_requests(user_message):
-    send_telegram_message("Sentrix is thinking...")
+    send_telegram_message(CHAT_ID, "Sentrix is thinking...")
     response = generate_response(user_message)
-    send_telegram_message(response)
+    send_telegram_message(CHAT_ID, response)
