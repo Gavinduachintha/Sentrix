@@ -3,6 +3,7 @@ import os
 import boto3
 
 from dotenv import load_dotenv
+from agent.prompt_loader import load_system_prompt
 
 load_dotenv()
 
@@ -14,6 +15,7 @@ client = boto3.client(
     region_name=REGION
 )
 
+SYSTEM_PROMPT = load_system_prompt()
 
 def generate_response(user_message):
     try:
@@ -21,13 +23,7 @@ def generate_response(user_message):
             modelId=MODEL_ID,
             system=[
                 {
-                    "text": (
-                        "You are Sentrix, an AI-powered Linux VPS "
-                        "monitoring and diagnostic assistant. "
-                        "Give accurate, concise and technical answers. "
-                        "Never claim to have inspected the server "
-                        "unless monitoring data was provided."
-                    )
+                   "text": SYSTEM_PROMPT
                 }
             ],
             messages=[
