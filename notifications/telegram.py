@@ -8,8 +8,11 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env", override=True)
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
+CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 if not TOKEN:
     raise RuntimeError("TELEGRAM_BOT_TOKEN not found in environment variables.")
+if not CHAT_ID:
+    raise RuntimeError("TELEGRAM_CHAT_ID not found in environment variables.")
 
 
 URL = f"https://api.telegram.org/bot{TOKEN}"
@@ -17,7 +20,7 @@ URL = f"https://api.telegram.org/bot{TOKEN}"
 def send_telegram_message(message):
     try:
         payload = {
-            "chat_id": 1473932237,
+            "chat_id": CHAT_ID,
             "text": message,
             "parse_mode": "HTML",
             "disable_notification": True
