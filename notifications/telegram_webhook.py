@@ -9,7 +9,6 @@ from agent.bedrock import generate_response
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env", override=True)
 
-load_dotenv()
 
 WEBHOOK_SECRET = os.getenv("TELEGRAM_WEBHOOK_SECRET")   
 CHAT_ID = os.getenv("CHAT_ID")
