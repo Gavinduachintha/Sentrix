@@ -30,7 +30,9 @@ def send_telegram_message(message):
             print(f"Error sending message: {response.status_code}")
     except Exception as e:
         print(f"Exception occurred while sending message: {e}")
+        send_telegram_message(f"Exception occurred while sending message: {e}")
 
+        
 def get_telegram_updates():
     try:
         response = requests.get(f"{URL}/getUpdates")
