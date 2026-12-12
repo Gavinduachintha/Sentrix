@@ -5,7 +5,7 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN pip install --no-cache-dir boto3 python-dotenv psutil requests
+RUN pip install --no-cache-dir boto3 python-dotenv psutil requests flask
 
 RUN useradd --create-home --shell /usr/sbin/nologin app
 
@@ -15,5 +15,7 @@ COPY --chown=app:app monitoring/ ./monitoring/
 COPY --chown=app:app notifications/ ./notifications/
 
 USER app
+
+EXPOSE 88
 
 CMD ["python", "main.py"]
