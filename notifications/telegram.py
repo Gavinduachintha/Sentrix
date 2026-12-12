@@ -6,7 +6,6 @@ from agent.bedrock import generate_response
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env", override=True)
-load_dotenv()
 
 TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
 if not TOKEN:
@@ -32,7 +31,7 @@ def send_telegram_message(message):
         print(f"Exception occurred while sending message: {e}")
         send_telegram_message(f"Exception occurred while sending message: {e}")
 
-        
+
 def get_telegram_updates():
     try:
         response = requests.get(f"{URL}/getUpdates")
